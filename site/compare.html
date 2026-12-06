@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure vs AWS | AI Landing Zones Explorer</title>
+<meta name="description" content="Service mapping between Azure and AWS AI landing zones by layer.">
+<script>try{var t=localStorage.getItem('ailz-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f7fd8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="page"><div class="wrap">
+  <h1>Azure vs AWS service mapping</h1>
+  <p class="sub">Pick an architecture to see each component, its closest service on the other cloud, and the matching component in the counterpart architecture.</p>
+  <div class="controls">
+    <label>Architecture <select id="zone-sel"></select></label>
+    <label>Filter <input class="field" id="filter" type="search" placeholder="Search services" style="width:220px"></label>
+    <a class="btn sm" id="open-board" href="board.html">Open board</a>
+    <a class="btn sm" id="open-counter" href="board.html">Open counterpart</a>
+  </div>
+  <div id="table"></div>
+  <h2 class="section">All service concepts</h2>
+  <p class="sub">Every concept used by the architectures, with the Azure and AWS service side by side.</p>
+  <div id="concepts"></div>
+</div></main>
+<noscript><p class="wrap">This page needs JavaScript.</p></noscript>
+<div id="app-footer"></div>
+<script type="module" src="js/compare.js"></script>
+</body>
+</html>

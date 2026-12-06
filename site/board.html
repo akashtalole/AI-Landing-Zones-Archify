@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board | AI Landing Zones Explorer</title>
+<meta name="description" content="Interactive AI landing zone architecture board for Azure and AWS.">
+<script>try{var t=localStorage.getItem('ailz-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f7fd8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="board-app">
+  <aside class="panel left" id="left" aria-label="Board controls"></aside>
+  <section class="stage" id="stage" aria-label="Architecture diagram" tabindex="0">
+    <div class="toolbar">
+      <button class="btn sm mob-toggle" id="mob-left" aria-expanded="false" aria-controls="left">Controls</button>
+      <div class="tgroup" role="group" aria-label="Zoom">
+        <button class="btn icon-btn" data-act="zoom-out" aria-label="Zoom out" title="Zoom out (-)">&minus;</button>
+        <button class="btn icon-btn" data-act="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+        <button class="btn sm" data-act="fit" title="Fit to screen (0)">Fit</button>
+        <button class="btn sm" data-act="actual" title="100%">100%</button>
+      </div>
+      <div class="searchbox"><label class="sr-only" for="q">Search components</label><input class="field" id="q" type="search" placeholder="Search components (/)" autocomplete="off"></div>
+      <span class="spacer"></span>
+      <div class="menu" id="export-menu">
+        <button class="btn sm" id="export-btn" aria-haspopup="true" aria-expanded="false">Export</button>
+        <div class="pop" role="menu">
+          <button role="menuitem" data-export="svg">SVG image</button>
+          <button role="menuitem" data-export="png">PNG image</button>
+          <button role="menuitem" data-export="drawio">draw.io diagram</button>
+          <button role="menuitem" data-export="json">JSON model</button>
+          <button role="menuitem" data-export="md">Markdown brief</button>
+          <button role="menuitem" data-export="print">Print</button>
+          <button role="menuitem" data-export="link">Copy share link</button>
+        </div>
+      </div>
+    </div>
+    <div class="printhead" id="printhead"></div>
+    <svg class="board fx" id="board" role="group" aria-label="Architecture diagram canvas" xmlns="http://www.w3.org/2000/svg"><g id="vp"></g></svg>
+    <div class="player" id="player" role="group" aria-label="Flow walkthrough"></div>
+    <div class="minimap" id="minimap" aria-hidden="true"></div>
+    <div class="tip" id="tip" role="tooltip"></div>
+  </section>
+  <aside class="panel right" aria-label="Details">
+    <div class="rtabs" role="tablist" id="rtabs">
+      <button role="tab" id="tab-details" data-tab="details" aria-selected="true">Details</button>
+      <button role="tab" id="tab-flow" data-tab="flow" aria-selected="false">Flow</button>
+      <button role="tab" id="tab-review" data-tab="review" aria-selected="false">Review</button>
+      <button role="tab" id="tab-cost" data-tab="cost" aria-selected="false">Cost</button>
+    </div>
+    <div class="rbody" id="rbody" role="tabpanel" aria-live="polite"></div>
+  </aside>
+</main>
+<noscript><p class="wrap">This board needs JavaScript.</p></noscript>
+<div id="app-footer"></div>
+<script type="module" src="js/board.js"></script>
+</body>
+</html>

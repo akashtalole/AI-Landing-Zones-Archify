@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Landing Zones Explorer</title>
+<meta name="description" content="Interactive Azure and AWS AI landing zone, agent landing zone and AI gateway architectures.">
+<script>try{var t=localStorage.getItem('ailz-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f7fd8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main">
+  <section class="hero"><div class="wrap">
+    <h1>Interactive AI landing zones for Azure and AWS</h1>
+    <p>Explore governed, private foundations for generative AI and agents. Click any service, play the numbered request flow, remove a control to see the risk, estimate cost, and export the diagram.</p>
+    <div class="cta"><a class="btn primary" href="board.html?zone=ai-lz-standalone">Open the Azure board</a><a class="btn" href="board.html?zone=aws-agentic-lz">Open the AWS agent board</a><a class="btn" href="compare.html">Compare Azure and AWS</a></div>
+    <div class="facts" id="facts"></div>
+  </div></section>
+  <div class="wrap">
+    <h2 class="section">Pick a cloud and architecture</h2>
+    <p class="sub">Each architecture has nested group frames, numbered flow steps, a review score and a cost model.</p>
+    <div class="tabs" role="tablist" aria-label="Cloud" id="cloud-tabs"></div>
+    <div class="cards" id="zone-cards" role="tabpanel"></div>
+    <h2 class="section">Start from a scenario</h2>
+    <p class="sub">Common AI workloads and the architecture that fits each one on either cloud.</p>
+    <div class="scen" id="scenarios"></div>
+    <h2 class="section">Design checks</h2>
+    <p class="sub">Use the <a href="checklist.html">design checklist</a> for a Well-Architected style review with a live score, or open a board and remove a control to see what breaks.</p>
+  </div>
+</main>
+<noscript><p class="wrap">This site needs JavaScript.</p></noscript>
+<div id="app-footer"></div>
+<script type="module" src="js/index.js"></script>
+</body>
+</html>

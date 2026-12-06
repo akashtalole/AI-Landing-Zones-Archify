@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design checklist | AI Landing Zones Explorer</title>
+<meta name="description" content="Well-Architected style design checklist for AI landing zones with a live score.">
+<script>try{var t=localStorage.getItem('ailz-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f7fd8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="page"><div class="wrap">
+  <h1>Design checklist</h1>
+  <p class="sub">Checks are derived from the controls present in the selected architecture. Tick a box to mark a control you provide outside the diagram. The score updates live.</p>
+  <div class="controls">
+    <label>Cloud <select id="cloud-sel"></select></label>
+    <label>Architecture <select id="zone-sel"></select></label>
+    <button class="btn sm" id="reset">Reset ticks</button>
+    <button class="btn sm" id="export-md">Download Markdown</button>
+    <a class="btn sm" id="open-board" href="board.html">Open board</a>
+  </div>
+  <div class="two">
+    <div class="sticky" id="summary" aria-live="polite"></div>
+    <div id="list"></div>
+  </div>
+</div></main>
+<noscript><p class="wrap">This page needs JavaScript.</p></noscript>
+<div id="app-footer"></div>
+<script type="module" src="js/checklist.js"></script>
+</body>
+</html>

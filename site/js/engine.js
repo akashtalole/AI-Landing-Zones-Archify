@@ -503,6 +503,18 @@ export function encodeState(state, zones = ZONES) {
   return p.toString();
 }
 
+// Short aliases accepted for the zone parameter.
+export const ZONE_ALIASES = {
+  standalone: 'ai-lz-standalone',
+  hub: 'ai-lz-hub',
+  agent: 'agent-lz',
+  gateway: 'ai-gateway-lz',
+  'control-tower': 'aws-control-tower-lz',
+  genai: 'aws-genai-workload',
+  agentcore: 'aws-agentic-lz',
+  'aws-gateway': 'aws-ai-gateway',
+};
+
 // Accepts a query string, URLSearchParams or plain object. Unknown or invalid values fall back to defaults.
 export function decodeState(input, zones = ZONES) {
   let p;
@@ -510,7 +522,7 @@ export function decodeState(input, zones = ZONES) {
   else if (typeof input === 'string') p = new URLSearchParams(input.replace(/^[?#]/, ''));
   else p = new URLSearchParams(input || {});
   const st = { ...DEFAULT_STATE, hide: [], rm: [] };
-  let zone = getZone(p.get('zone'), zones);
+  let zone = getZone(ZONE_ALIASES[p.get('zone')] || p.get('zone'), zones);
   const cloud = p.get('cloud');
   if (!zone && (cloud === 'azure' || cloud === 'aws')) zone = zonesFor(cloud, zones)[0];
   if (!zone) zone = getZone(DEFAULT_STATE.zone, zones) || zones[0];

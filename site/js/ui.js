@@ -36,6 +36,7 @@ const NAV = [
   ['board.html', 'Board'],
   ['checklist.html', 'Checklist'],
   ['compare.html', 'Azure vs AWS'],
+  ['about.html', 'About'],
 ];
 
 export function mountChrome(active, { onTheme } = {}) {
@@ -48,7 +49,7 @@ export function mountChrome(active, { onTheme } = {}) {
       `<button class="btn sm" id="theme-btn" aria-pressed="false"></button></header>`;
   const f = $('#app-footer');
   if (f)
-    f.innerHTML = `<footer class="footer"><p>${esc(DISCLAIMER)}</p><p>No vendor icon packs are bundled. All icons are drawn by this app. Based on public guidance from the <a href="https://azure.github.io/AI-Landing-Zones/">Azure AI Landing Zones</a> project and <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-migration/aws-landing-zone.html">AWS Prescriptive Guidance</a>.</p></footer>`;
+    f.innerHTML = `<footer class="footer"><p><a href="about.html">About and references</a></p><p>${esc(DISCLAIMER)}</p><p>No vendor icon packs are bundled. All icons are drawn by this app. Based on public guidance from the <a href="https://azure.github.io/AI-Landing-Zones/">Azure AI Landing Zones</a> project and <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-migration/aws-landing-zone.html">AWS Prescriptive Guidance</a>.</p></footer>`;
   const t = $('#theme-btn');
   applyTheme(document.documentElement.dataset.theme || storedTheme(), false);
   if (t)

@@ -145,3 +145,10 @@ test('decode ignores invalid values', () => {
   assert.equal(st.step, 0);
   assert.equal(decodeState('cloud=aws').zone, 'aws-control-tower-lz');
 });
+
+test('decodeState accepts short zone aliases', () => {
+  assert.equal(decodeState('zone=agentcore').zone, 'aws-agentic-lz');
+  assert.equal(decodeState('zone=agentcore').cloud, 'aws');
+  assert.equal(decodeState('zone=hub').zone, 'ai-lz-hub');
+  assert.equal(decodeState('zone=nope').zone, 'ai-lz-standalone');
+});

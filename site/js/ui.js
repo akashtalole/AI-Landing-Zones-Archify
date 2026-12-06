@@ -36,6 +36,7 @@ const NAV = [
   ['board.html', 'Board'],
   ['checklist.html', 'Checklist'],
   ['compare.html', 'Azure vs AWS'],
+  ['reference.html', 'Reference'],
   ['about.html', 'About'],
 ];
 

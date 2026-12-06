@@ -1,5 +1,7 @@
 // Validates the shipped zone data. Exit code 1 on any problem.
 import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
+import { REFERENCE } from '../site/js/data/reference.js';
 import { ZONES, COUNTERPARTS } from '../site/js/engine.js';
 import { LAYERS, PILLARS, EQUIVALENTS, REVIEW_CHECKS } from '../site/js/data/common.js';
 
@@ -80,8 +82,24 @@ export function validateZones(zones, { counterparts = {}, equivalents = EQUIVALE
   return errors;
 }
 
+export function validateReference(ref = REFERENCE, root = fileURLToPath(new URL('../site/reference/', import.meta.url))) {
+  const errors = [];
+  for (const [cloud, list] of Object.entries(ref)) {
+    const seen = new Set();
+    for (const e of list) {
+      if (!e.title) errors.push(`reference ${cloud}/${e.file}: missing title`);
+      if (seen.has(e.file)) errors.push(`reference ${cloud}/${e.file}: duplicate`);
+      seen.add(e.file);
+      for (const ext of ['html', 'svg']) {
+        if (!existsSync(`${root}${cloud}/${e.file}.${ext}`)) errors.push(`reference ${cloud}/${e.file}.${ext}: file missing`);
+      }
+    }
+  }
+  return errors;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const errors = validateZones(ZONES, { counterparts: COUNTERPARTS });
+  const errors = [...validateZones(ZONES, { counterparts: COUNTERPARTS }), ...validateReference()];
   if (errors.length) {
     console.error(`Validation failed with ${errors.length} problem(s):`);
     for (const e of errors) console.error(' - ' + e);

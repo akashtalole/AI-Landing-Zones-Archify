@@ -211,3 +211,9 @@ table.t tr.sect td { background: var(--panel2); font-weight: 800; }
   .printhead { display: block !important; }
 }
 .printhead { display: none; padding: 0 0 8px; }
+
+.ref-card .ref-thumb { display: block; height: 170px; background: #fff; border-bottom: 1px solid var(--line); overflow: hidden; }
+.ref-card .ref-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ref-card .card-body { padding: 12px 14px; }
+.ref-card h3 { margin: 8px 0; font-size: 15px; }
+.ref-card .card-body p { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }

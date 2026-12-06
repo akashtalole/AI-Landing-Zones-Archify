@@ -40,7 +40,12 @@ node --test
 | `board.html` | Interactive architecture board |
 | `checklist.html` | Design checklist with live score |
 | `compare.html` | Azure vs AWS mapping |
+| `reference.html` | Generated archify-azure and archify-aws diagrams, each opens full screen in a new tab |
 | `about.html` | References and disclaimer |
+
+## Reference diagrams
+
+`site/reference/azure/` and `site/reference/aws/` hold the generated outputs (self-contained interactive `.html` viewer plus `.svg`) copied unchanged from [archify-azure](https://github.com/akashtalole/archify-azure) and [archify-aws](https://github.com/akashtalole/archify-aws) (MIT). `reference.html` lists them as cards. Each card opens the viewer with `target="_blank"`, so it can be used full screen in a new tab. The catalog lives in `site/js/data/reference.js`, and `node scripts/validate.mjs` checks that every entry has both files. To add one, copy the `.html` and `.svg` into the matching folder and add an entry.
 
 ## Zone ids
 
